@@ -1,0 +1,39 @@
+name = "BIL Neuroimaging Data Toolbox"
+
+[folders]
+path = [
+    "test",
+    "toolbox",
+]
+
+[project]
+summary = "Read, write and process brain images: volumes, cortical surfaces, regions and time series"
+
+[project.labels."Toolbox - Toolbox1"]
+"Toolbox Image File" = [
+]
+"App Gallery File" = [
+]
+"Getting Started Guide" = [
+]
+
+[[package]]
+supported-platforms = [
+    "windows",
+    "linux",
+    "macos",
+]
+release-compatibility = ">=24.2.*"
+use-license-bsd = false
+output-folder = "release"
+output-file-name = "bil-neuroimaging-data.mltbx"
+provider.organization = "Sapienza University"
+provider.name = "Gaspare Galati"
+provider.email = "gaspare.galati@uniroma1.it"
+name = "BILNeuroimagingDataToolbox"
+description = "Read and write NIfTI, CIFTI and GIFTI images, and use volumes and cortical surfaces in the same way: smooth and resample them, extract data from regions, find clusters and peaks, and describe the trials of functional scans"
+display-name = "BIL Neuroimaging Data Toolbox"
+summary = "Read, write and process brain images: volumes, cortical surfaces, regions and time series"
+package-root = "toolbox"
+version = "0.1.0"
+id = "218f7bf3-a708-4ef2-b96f-f03cdc547441"
