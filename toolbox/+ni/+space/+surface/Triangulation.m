@@ -96,28 +96,6 @@ classdef (ConstructOnLoad = false, HandleCompatible) Triangulation < ni.types.Su
 			end
 		end
 		
-		function [varargout] = nodeTriangleMatrix (M)
-			%nodeTriangleMatrix    Return triangles attached to a node
-			%
-			%  [N,F] = nodeTriangleMatrix(M) returns two column vectors N and
-			%  F, each with n rows. Each row specifies the attachment of a
-			%  given triangle with a given node, with N indexing into nodes
-			%  andF into triangles, so that, for each given row i, triangle F(i) is
-			%  attached to node N(i).
-			%
-			%  A = nodeTriangleMatrix(M) returns a matrix A so that A = [N,F].
-			
-			if isscalar(M)
-				A = repmat((1:M.numTriangles)', 1, 3);
-				if nargout == 2
-					varargout = {M.triangle(:), A(:)};
-				else
-					varargout = {[M.triangle(:), A(:)]};
-				end
-			else
-				varargout = arrayfun(@nodeTriangleMatrix, M, 'UniformOutput', false);
-			end
-		end
 		
 		function [varargout] = triangleNeighbors (M, varargin)
 			%triangleNeighbors       Return triangle neighborhood information
@@ -151,30 +129,9 @@ classdef (ConstructOnLoad = false, HandleCompatible) Triangulation < ni.types.Su
 			end
 		end
 		
-		function [varargout] = onBorder (M)
-			%onBorder              Return border nodes and triangles
-			%
-			%  [V,F] = onBorder(M) returns two column vectors of logicals,
-			%  specifying, for each node and triangle, respectively, if it is
-			%  on a border of the mesh or not.
-			
-			if isscalar(M)
-				e = freeBoundary(M.tri);
-				nodeOnBorder = false(M.numNodes,1);
-				nodeOnBorder(e) = true;
-				if nargout > 1
-					varargout{2} = false(M.numTriangles,1);
-					a = vertexAttachments(M.tri, find(nodeOnBorder));
-					varargout{2}([a{:}]) = true;
-				end
-				varargout{1} = nodeOnBorder;
-			else
-				varargout = arrayfun(@onBorder, M, 'UniformOutput', false);
-			end
-		end
 		
 		function [varargout] = connectedNodes (M)
-			%onBorder              Return nodes which are part of triangles
+			%connectedNodes        Return nodes which are part of triangles
 			%
 			%  F = connectedNodes(M) returns a column vector of logicals,
 			%  specifying, for each node, if it is part of at least a

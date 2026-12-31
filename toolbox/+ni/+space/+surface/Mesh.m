@@ -176,26 +176,6 @@ classdef (ConstructOnLoad = false) Mesh < ni.space.surface.Triangulation & matla
 			end
 		end
 
-		function [varargout] = triangleCenter (this, varargin)
-			%triangleCenter         Return center of each triangle
-			%
-			%  A = triangleCenter(this) returns a F-by-3 matrix containing the
-			%  coordinates of the centres of the F triangular triangles in the mesh.
-			%
-			%  N = triangleCenter(this, SI) returns the centres of the triangles
-			%  indexed by vector SI.
-
-			if isscalar(this)
-				if nargin < 2
-					varargout{1} = incenters(this.tri, 1:this.numTriangles);
-				else
-					varargout{1} = incenters(this.tri, varargin{1});
-				end
-			else
-				varargout = arrayfun(@(x)triangleCenter(x,varargin{:}), this, 'UniformOutput', false);
-			end
-		end
-
 		function [varargout] = triangleArea (this, varargin)
 			%triangleArea           Return area of each triangle
 			%
@@ -216,46 +196,6 @@ classdef (ConstructOnLoad = false) Mesh < ni.space.surface.Triangulation & matla
 				varargout{1} = triangleAreas(P(F(SI,1),:), P(F(SI,2),:), P(F(SI,3),:));
 			else
 				varargout = arrayfun(@(x)triangleAreas(x,varargin{:}), this, 'UniformOutput', false);
-			end
-		end
-
-		function A = regionArea (this, V)
-			%regionArea         Return area of a region on the mesh
-			%
-			%  A = regionArea(this, V), given a column vector of node indices,
-			%  returns the area of the region defined by that set of nodes,
-			%  i.e., the sum of the areas of the triangles enclosed by them.
-			%  The length of V should be < N, where N is the number of
-			%  nodes in the mesh. If the length of V is equal to N, V is
-			%  considered as a region vector, whose unique values
-			%  represents different regions in the mesh, and nodes
-			%  marked as 0 represent the background. In this case, the
-			%  function returns the area of each region.
-
-			mustBeScalar(this);
-			mustBeVector(V);
-			mustBeInteger(V);
-			N = this(1).numNodes;
-			if length(V) == N
-				mustBeNonnegative(V);
-				A = unique(V);
-				A(A==0) = [];
-			else
-				mustBePositive(V);
-				mustBeLessThanOrEqual(V, N);
-				V2 = zeros(N, 1);
-				V2(V) = 1;
-				V = V2;
-				clear V2
-				A = 1;
-			end
-
-			P = this(1).tri.Points;
-			F = this(1).tri.ConnectivityList;
-			AA = triangleAreas(P(F(:,1),:), P(F(:,2),:), P(F(:,3),:));
-			V = V(F);
-			for i=1:length(A)
-				A(i) = sum(AA(all(V == A(i), 2)));
 			end
 		end
 
@@ -355,46 +295,6 @@ classdef (ConstructOnLoad = false) Mesh < ni.space.surface.Triangulation & matla
 					v = v + b * (w*repmat(sum(mv.*N,2),1,3).*N + (1-w)*mv);
 					v = mean((maxxyz - minxyz)./(max(v) - min(v))) * v;
 					this(i) = setTriangulation(this(i), v, this(i).tri.ConnectivityList);
-				end
-			end
-		end
-
-		function this = smoothMesh (this, niters, strength)
-			%smoothMesh         Smooth a mesh or mesh-based node-wise data
-			%
-			%  SM = smoothMesh(MESH, NITERS, STRENGTH) iteratively smooths
-			%  a mesh this by pulling the location of each node towards the
-			%  center of gravity of the attached triangles, and returns the
-			%  smoothed mesh SM.
-			%
-			%  NITERS specifies the number of interations to perform and
-			%  defaults to 1.
-			%
-			%  STRENGTH is a scalar from 0 to 1, specifying how much each
-			%  node, at each iteration, should be pulled towards the
-			%  center of gravity of the attached triangle. STRENGTH defaults to
-			%  1.
-
-			arguments
-				this(1,:)		ni.space.surface.Mesh
-				niters(1,1)		double {mustBeInteger, mustBePositive} = 1
-				strength(1,1)	double {mustBeReal, mustBeGreaterThanOrEqual(strength, 0), mustBeLessThanOrEqual(strength, 1)} = 1
-			end
-
-			if isa(this, 'matlab.mixin.Copyable')
-				this = copy(this);
-			end
-
-			for i=1:numel(this)
-				interior = ~onBorder(this(i));
-				[N,F]    = nodeTriangleMatrix(this(i));
-				for j=1:niters
-					triangleCenter = triangleCenter(this(i));
-					triangleAreav  = triangleArea(this(i));
-					nodearea   = accumarray(this(i).tri.ConnectivityList(:), repmat(triangleAreav,3,1));
-					center     = bsxfun(@times, triangleCenter(F,:), triangleAreav(F) ./ nodearea(N));
-					center     = [accumarray(N, center(:,1)), accumarray(N, center(:,2)), accumarray(N, center(:,3))];
-					this(i).node(interior,:) = this(i).node(interior,:) .* (1 - strength) + center .* strength;
 				end
 			end
 		end
@@ -722,15 +622,6 @@ end
 function mustBeScalar (val)
 	if ~isscalar(val)
 		error('Value must be scalar.');
-	end
-end
-
-function mustBeVector (val, n)
-	if ~isvector(val)
-		error('Value must be a vector.');
-	end
-	if nargin > 1 && length(val) ~= n
-		error('Value must have %d elements, but has %d.', n, length(val));
 	end
 end
 
