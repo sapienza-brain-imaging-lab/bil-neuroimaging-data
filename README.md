@@ -21,7 +21,7 @@ The toolbox is made by the Brain Imaging Laboratory (BIL) of Sapienza University
 ## Requirements
 
 - MATLAB R2024b or later
-- [Data Handle Toolbox](https://github.com/sapienza-brain-imaging-lab/matlab-data-handles), [Streaming I/O Toolbox](https://github.com/sapienza-brain-imaging-lab/matlab-streams) and [Serialization Toolbox](https://github.com/sapienza-brain-imaging-lab/matlab-serialization)
+- [Data Handle Toolbox](https://github.com/sapienza-brain-imaging-lab/matlab-data-handles), [Streaming I/O Toolbox](https://github.com/sapienza-brain-imaging-lab/matlab-streams), [Serialization Toolbox](https://github.com/sapienza-brain-imaging-lab/matlab-serialization) and [Simple Log Toolbox](https://github.com/sapienza-brain-imaging-lab/matlab-simple-log)
 - Image Processing Toolbox, only for the clusters, the peaks and the borders of volumes
 - [SPM](https://www.fil.ion.ucl.ac.uk/spm/), only to align an image to a template or to remove the face, and to smooth volumes without the Image Processing Toolbox
 

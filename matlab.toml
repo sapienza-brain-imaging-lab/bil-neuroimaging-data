@@ -17,6 +17,12 @@ summary = "Read, write and process brain images: volumes, cortical surfaces, reg
 "Getting Started Guide" = [
 ]
 
+[dependencies]
+DataHandleToolbox = { version = ">=0.1.4", id = "36f44534-02ab-477d-ad4f-8574f8d21aa3" }
+StreamingIOToolbox = { version = ">=0.2.2", id = "7fd5aac4-acef-4d32-b990-3ee8fe34a3a4" }
+SerializationToolbox = { version = ">=0.1.1", id = "38ce881e-0cc2-4fd2-b6ba-0675203902ff" }
+SimpleLogToolbox = { version = ">=0.2.2", id = "f9ca4b75-8906-43a9-b98c-ff02b79e1235" }
+
 [[package]]
 supported-platforms = [
     "windows",
